@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 택시 기사 관제 System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- 상단 헤더: 서비스 로고 및 기사 정보 -->
+    <header class="header">
+      <div class="driver-profile">
+        <div class="avatar">🚕</div>
+        <div class="driver-info">
+          <span class="label">운행 기사</span>
+          <h2 id="driver-name" class="driver-name">mimi 기사님</h2>
+        </div>
+      </div>
+      <div id="duty-badge" class="badge badge-off">퇴근 상태</div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="content">
+
+      <!-- 1. 출근하기 전 상태 화면 -->
+      <section id="screen-off" class="screen-box">
+        <p class="guide-text">운행을 시작하시려면 아래 버튼을 눌러주세요.</p>
+        <button type="button" class="btn btn-primary btn-large" onclick="startWork()">출근하기</button>
+      </section>
+
+      <!-- 2. 콜 대기 중 상태 화면 -->
+      <section id="screen-waiting" class="screen-box hidden">
+        <div class="pulse-loader">
+          <div class="ring"></div>
+          <div class="icon">📡</div>
+        </div>
+        <p class="waiting-text">새로운 콜을 기다리는 중...</p>
+      </section>
+
+      <!-- 3. 콜 수신/요청 확인 카드 화면 -->
+      <section id="screen-request" class="screen-box hidden">
+        <div class="call-card">
+          <div class="call-badge">NEW CALL</div>
+          <h3 class="call-title">콜이 잡혔습니다!</h3>
+
+          <div class="route-box">
+            <!-- 출발지 -->
+            <div class="route-item start">
+              <div class="marker">●</div>
+              <div class="info">
+                <span class="type">출발지</span>
+                <p id="start" class="address">위치 불러오는 중...</p>
+              </div>
+            </div>
+
+            <div class="route-line"></div>
+
+            <!-- 목적지 -->
+            <div class="route-item destination">
+              <div class="marker">■</div>
+              <div class="info">
+                <span class="type">목적지</span>
+                <p id="destination" class="address">위치 불러오는 중...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 응답 메시지 표시 영역 -->
+          <div id="status-message" class="status-message hidden"></div>
+
+          <!-- 수락/거절 버튼 -->
+          <div id="action-buttons" class="button-group">
+            <button type="button" class="btn btn-reject" onclick="rejectRide()">거절</button>
+            <button type="button" class="btn btn-accept" onclick="acceptRide()">수락</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+/* 기본 리셋 및 스타일 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+  background-color: #F4F6F8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #0F172A;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 400px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+/* 상단 헤더 영역 */
+.header {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.driver-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  font-size: 1.5rem;
+  background-color: #1E293B;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.driver-info .label {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  display: block;
+}
+
+.driver-info .driver-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* 상태 태그 */
+.badge {
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.badge-off {
+  background-color: #334155;
+  color: #94A3B8;
+}
+
+.badge-on {
+  background-color: #FFD600;
+  color: #0F172A;
+}
+
+/* 메인 화면 공통 요소 */
+.content {
+  padding: 24px;
+}
+
+.screen-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.guide-text {
+  color: #64748B;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+/* 대기 로딩 애니메이션 */
+.pulse-loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pulse-loader .icon {
+  font-size: 2rem;
+  z-index: 2;
+}
+
+.pulse-loader .ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: rgba(255, 214, 0, 0.4);
+  animation: pulse 1.6s infinite ease-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.waiting-text {
+  font-weight: 600;
+  color: #475569;
+}
+
+/* 콜 수신 카드 디자인 */
+.call-card {
+  width: 100%;
+}
+
+.call-badge {
+  display: inline-block;
+  background-color: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.call-title {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  color: #0F172A;
+}
+
+/* 출발지 / 목적지 경로 레이아웃 */
+.route-box {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.route-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.route-item .marker {
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.route-item.start .marker { color: #2563EB; }
+.route-item.destination .marker { color: #DC2626; }
+
+.route-line {
+  width: 2px;
+  height: 18px;
+  background-color: #CBD5E1;
+  margin: 4px 0 4px 4px;
+}
+
+.route-item .type {
+  font-size: 0.75rem;
+  color: #64748B;
+  display: block;
+}
+
+.route-item .address {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+/* 수락/거절 상태 메세지 영역 */
+.status-message {
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+/* 버튼 전용 디자인 */
+.button-group {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-large {
+  width: 100%;
+  padding: 16px 0;
+}
+
+.btn-primary {
+  background-color: #FFD600;
+  color: #0F172A;
+}
+
+.btn-primary:hover {
+  background-color: #E6C200;
+}
+
+.btn-accept {
+  flex: 1;
+  padding: 14px 0;
+  background-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.btn-accept:hover { background-color: #15803D; }
+
+.btn-reject {
+  flex: 1;
+  padding: 14px 0;
+  background-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.btn-reject:hover { background-color: #B91C1C; }
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
